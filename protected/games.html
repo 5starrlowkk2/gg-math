@@ -57,7 +57,9 @@
         <button class="button small-btn" id="close-game" type="button">Close</button>
       </div>
       <div class="game-frame-container">
-        <iframe id="game-frame" title="Game player" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+        <!-- sandbox: games can run and save, but can't open new tabs or navigate this page away -->
+        <iframe id="game-frame" title="Game player" allow="fullscreen; autoplay; gamepad" allowfullscreen
+          sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-modals allow-orientation-lock"></iframe>
       </div>
     </div>
   </div>
