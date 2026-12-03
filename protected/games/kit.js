@@ -297,10 +297,16 @@
           big: noScore ? null : fmt(api.score),
           text: isBest ? "New best score! ✨" : text,
           best: noScore ? null : bestText(),
-          buttons: [{ label: "Play again", onClick: startGame }],
+          buttons: startButtons("Play again"),
           keys: "Space to play again · Esc to close"
         });
       }, 450);
+    }
+
+    // Start buttons: one "Play" button, or one button per mode (e.g. 1 Player / 2 Players).
+    function startButtons(label) {
+      if (!opts.modes) return [{ label, onClick: startGame }];
+      return opts.modes.map((m) => ({ label: m.label, onClick: () => { m.pick(api); startGame(); } }));
     }
 
     // Main loop (canvas games only)
@@ -328,7 +334,7 @@
       title,
       text: opts.help || meta.desc,
       best: bestText(),
-      buttons: [{ label: "Play", onClick: startGame }],
+      buttons: startButtons("Play"),
       keys: opts.keys
     });
     return api;

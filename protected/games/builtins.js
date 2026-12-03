@@ -16,5 +16,10 @@ window.GG_BUILTIN = [
   { id: "tileSlide", title: "Tile Slide", emoji: "🔢", cat: "puzzle", desc: "Slide the numbered tiles back into order.", tags: "sliding puzzle 15 numbers logic", art: "linear-gradient(135deg,#6aa1ff,#1e3a8a)" },
   { id: "gemSweeper", title: "Gem Sweeper", emoji: "💎", cat: "puzzle", desc: "Uncover safe crystals using number clues. Avoid the mines!", tags: "mines logic deduction numbers", art: "linear-gradient(135deg,#38bdf8,#7c3aed)" },
   { id: "fourInRow", title: "Four in a Row", emoji: "🔴", cat: "board", desc: "Drop discs and connect four. Play the computer or a friend.", tags: "connect four 2 player strategy board", art: "linear-gradient(135deg,#ffb020,#ff4f7b)" },
+  { id: "tableTennis", title: "Table Tennis Tour", emoji: "🏓", cat: "sports", desc: "Ping pong world tour: beat five rivals to become champion.", tags: "ping pong table tennis world tour", art: "linear-gradient(135deg,#2563eb,#ef4444)" },
+  { id: "headSoccer", title: "Head Soccer Duel", emoji: "⚽", cat: "sports", desc: "Big-head football against the computer or a friend.", tags: "soccer football head 2 player random", art: "linear-gradient(135deg,#22c55e,#3b82f6)" },
+  { id: "cornerDrift", title: "Corner Drift", emoji: "🚗", cat: "racing", desc: "One-tap drifting along a zig-zag road.", tags: "drift car one button boss", art: "linear-gradient(135deg,#ff5fa2,#1f2440)" },
+  { id: "clawMiner", title: "Claw Miner", emoji: "⛏️", cat: "arcade", desc: "Swing the claw and grab gold before time runs out.", tags: "gold miner claw grab", art: "linear-gradient(135deg,#facc15,#6b3f1d)" },
+  { id: "helixSmash", title: "Helix Smash", emoji: "🟠", cat: "arcade", desc: "Hold to smash down through the rings. Avoid the dark parts!", tags: "stack ball helix tower smash", art: "linear-gradient(135deg,#fb923c,#7c3aed)" },
   { id: "ticTacToe", title: "Tic-Tac-Toe", emoji: "❌", cat: "board", desc: "Classic X and O. Can you beat the unbeatable mode?", tags: "noughts crosses xo 2 player board", art: "linear-gradient(135deg,#7db5ff,#ff8aa5)" }
 ];
