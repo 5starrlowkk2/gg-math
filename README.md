@@ -4,7 +4,7 @@ A starter project for a student-resource homepage and a password-protected inter
 
 ## Run it on Linux Mint
 
-1. Install Node.js 20 or newer if it is not already installed.
+1. Install Node.js 20 or newer if it is not already installed (tested on Node 26).
 2. Open this folder in VS Code.
 3. Open the VS Code terminal.
 4. Run:
@@ -29,8 +29,24 @@ A starter project for a student-resource homepage and a password-protected inter
 
 - `/` — public gg math homepage
 - `/login` — shared-password login
-- `/games` — protected activities page
+- `/games` — protected game library
+- `/app/...` — library script and built-in games (login required)
 - `POST /logout` — ends the session
+
+## Project layout
+
+- `public/` — files anyone can load: home page, login page, shared `styles.css` (liquid glass theme).
+- `protected/` — only served after login.
+  - `games.html`, `games.js` — the library: catalog, search, categories, recently played, player.
+  - `play.html`, `play.js` — loads one built-in game, e.g. `/app/play.html?g=neonDash`.
+  - `games/kit.js`, `games/kit.css`, `games/dom.css` — shared game engine and styles.
+  - `games/builtins.js` — list of built-in games.
+  - `games/<id>.js` — one file per built-in game.
+
+## Adding a game
+
+- **Built-in game:** create `protected/games/<id>.js` that calls `GG.start({...})` (copy a similar game as a starting point), then add an entry with the same `id` to `protected/games/builtins.js`.
+- **Embedded game:** add an entry with a `url` to the `GAMES` list in `protected/games.js`. Only embed games whose publishers allow it.
 
 ## Important before publishing
 

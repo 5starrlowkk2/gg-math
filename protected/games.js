@@ -25,7 +25,7 @@ const GAMES = [
   { id: "moto", title: "Moto X3M", emoji: "🏍️", cat: "racing", desc: "Race through stunt-filled motorcycle courses.", tags: "bike motorcycle stunt", art: "linear-gradient(135deg,#ff9a3c,#ff4f6d)", url: () => gameDistributionUrl("5b0abd4c0faa4f5eb190a9a16d5a1b4c") },
   { id: "slope", title: "Slope", emoji: "🔵", cat: "arcade", desc: "Roll down an endless neon track.", tags: "ball runner 3d", art: "linear-gradient(135deg,#1fd1a5,#0b6e4f)", url: () => "https://gamezipper.com/slope/?utm_source=embed" },
   { id: "basketball", title: "Basketball Stars", emoji: "🏀", cat: "sports", desc: "Compete in fast basketball matches.", tags: "basketball hoops 2 player", art: "linear-gradient(135deg,#ff8a3d,#b8410f)", url: () => gameDistributionUrl("69d78d071f704fa183d75b4114ae40ec") },
-  { id: "vex", title: "Vex X3M", emoji: "🏃", cat: "action", desc: "Take on tricky platforming levels.", tags: "vex platformer stickman", art: "linear-gradient(135deg,#8e7dff,#3c2f9e)", url: () => gameDistributionUrl("0a3c55fe33ba415f9b761b5831e75b27") },
+  { id: "vex", title: "Vex X3M", emoji: "🚵", cat: "racing", desc: "Ride a stunt bike through trap-filled courses.", tags: "vex bike stunt stickman", art: "linear-gradient(135deg,#8e7dff,#3c2f9e)", url: () => gameDistributionUrl("0a3c55fe33ba415f9b761b5831e75b27") },
   { id: "snowRider", title: "Snow Rider 3D", emoji: "❄️", cat: "racing", desc: "Sled down snowy slopes and dodge obstacles.", tags: "sled snow winter 3d", art: "linear-gradient(135deg,#8fd3ff,#3a7bd5)", url: () => gameDistributionUrl("3b79a8537ebc414fb4f9672a9b8c68c8") }
 ];
 
