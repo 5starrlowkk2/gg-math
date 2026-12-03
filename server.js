@@ -54,15 +54,20 @@ const loginLimiter = rateLimit({
   message: "Too many login attempts. Please wait a little and try again."
 });
 
-app.use(express.static(path.join(__dirname, "public"), { index: false }));
+// Public files (home page, login page, shared styles). The game library lives
+// in /protected and is only served to logged-in visitors.
+const PUBLIC_DIR = path.join(__dirname, "public");
+const PROTECTED_DIR = path.join(__dirname, "protected");
+
+app.use(express.static(PUBLIC_DIR, { index: false }));
 
 app.get("/", (_req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
+  res.sendFile(path.join(PUBLIC_DIR, "index.html"));
 });
 
 app.get("/login", (_req, res) => {
   if (_req.session.authenticated) return res.redirect("/games");
-  res.sendFile(path.join(__dirname, "public", "login.html"));
+  res.sendFile(path.join(PUBLIC_DIR, "login.html"));
 });
 
 app.post("/login", loginLimiter, (req, res) => {
@@ -84,8 +89,11 @@ function requireLogin(req, res, next) {
 }
 
 app.get("/games", requireLogin, (_req, res) => {
-  res.sendFile(path.join(__dirname, "public", "games.html"));
+  res.sendFile(path.join(PROTECTED_DIR, "games.html"));
 });
+
+// Library script, built-in games and the game runner, all behind the login.
+app.use("/app", requireLogin, express.static(PROTECTED_DIR, { index: false }));
 
 app.post("/logout", requireLogin, (req, res) => {
   req.session.destroy(() => {

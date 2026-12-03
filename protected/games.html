@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1446">
+  <title>Game Library | gg math</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <nav class="nav glass">
+      <a class="brand" href="/"><span class="brand-mark">gg</span>gg math</a>
+      <span class="nav-note">Game Library</span>
+      <form action="/logout" method="post">
+        <button class="button secondary small-btn" type="submit">Log out</button>
+      </form>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="library-head glass">
+      <div>
+        <div class="eyebrow">Your gaming destination</div>
+        <h1>Game Library</h1>
+        <p class="lead" id="library-count">Pick a game and play right here.</p>
+      </div>
+      <div class="search-box">
+        <label for="game-search">Search games</label>
+        <input id="game-search" type="search" placeholder="Search games…" autocomplete="off">
+      </div>
+    </section>
+
+    <div class="game-filters" id="game-filters" role="toolbar" aria-label="Game categories"></div>
+
+    <section id="recent-section" hidden>
+      <div class="row-title"><h2>Continue playing</h2></div>
+      <div class="game-grid" id="recent-grid"></div>
+    </section>
+
+    <section>
+      <div class="row-title"><h2 id="grid-title">All games</h2><span id="grid-count"></span></div>
+      <div class="game-grid" id="game-grid"></div>
+    </section>
+
+    <p class="empty glass" id="no-results" hidden>No games found. Try another search.</p>
+  </main>
+
+  <div class="player" id="game-player" role="dialog" aria-modal="true" aria-labelledby="player-title" hidden>
+    <div class="player-sheet glass">
+      <div class="player-bar">
+        <h2 id="player-title">Game</h2>
+        <button class="button secondary small-btn" id="reload-game" type="button">Restart</button>
+        <button class="button secondary small-btn" id="fullscreen-game" type="button">Fullscreen</button>
+        <button class="button small-btn" id="close-game" type="button">Close</button>
+      </div>
+      <div class="game-frame-container">
+        <iframe id="game-frame" title="Game player" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">gg math — your browser gaming destination.</div>
+  </footer>
+
+  <script src="/app/games/builtins.js"></script>
+  <script src="/app/games.js"></script>
+</body>
+</html>
