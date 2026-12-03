@@ -20,10 +20,9 @@ const CATEGORIES = [
 
 // Built-in games run from /app/play.html. Embedded games load from their publisher.
 // To add a game: add an entry here (and, for a built-in one, a file in /protected/games).
-const GAMES = [
+const ALL_GAMES = [
   // Embedded from publishers
   { id: "moto", title: "Moto X3M", emoji: "🏍️", cat: "racing", desc: "Race through stunt-filled motorcycle courses.", tags: "bike motorcycle stunt", art: "linear-gradient(135deg,#ff9a3c,#ff4f6d)", url: () => gameDistributionUrl("5b0abd4c0faa4f5eb190a9a16d5a1b4c") },
-  { id: "slope", title: "Slope", emoji: "🔵", cat: "arcade", desc: "Roll down an endless neon track.", tags: "ball runner 3d", art: "linear-gradient(135deg,#1fd1a5,#0b6e4f)", url: () => "https://gamezipper.com/slope/?utm_source=embed" },
   { id: "basketball", title: "Basketball Stars", emoji: "🏀", cat: "sports", desc: "Compete in fast basketball matches.", tags: "basketball hoops 2 player", art: "linear-gradient(135deg,#ff8a3d,#b8410f)", url: () => gameDistributionUrl("69d78d071f704fa183d75b4114ae40ec") },
   { id: "vex", title: "Vex X3M", emoji: "🚵", cat: "racing", desc: "Ride a stunt bike through trap-filled courses.", tags: "vex bike stunt stickman", art: "linear-gradient(135deg,#8e7dff,#3c2f9e)", url: () => gameDistributionUrl("0a3c55fe33ba415f9b761b5831e75b27") },
   { id: "snowRider", title: "Snow Rider 3D", emoji: "❄️", cat: "racing", desc: "Sled down snowy slopes and dodge obstacles.", tags: "sled snow winter 3d", art: "linear-gradient(135deg,#8fd3ff,#3a7bd5)", url: () => gameDistributionUrl("3b79a8537ebc414fb4f9672a9b8c68c8") },
@@ -75,12 +74,22 @@ const GAMES = [
   { id: "masterChess", title: "Master Chess", emoji: "♟️", cat: "board", desc: "Play chess against the computer or a friend.", tags: "chess board strategy 2 player", art: "linear-gradient(135deg,#a8a29e,#292524)", url: () => gameDistributionUrl("b2a3398e327b4f6da665759d6730aab4") }
 ];
 
+// Everything above is a GameDistribution embed.
+ALL_GAMES.forEach((g) => { g.gd = true; });
+
 // Built-in games (registered by window.GG_BUILTIN in builtins.js, loaded below).
 for (const g of window.GG_BUILTIN || []) {
-  GAMES.push({ ...g, isNew: true, url: () => `/app/play.html?g=${encodeURIComponent(g.id)}` });
+  ALL_GAMES.push({ ...g, isNew: true, url: () => `/app/play.html?g=${encodeURIComponent(g.id)}` });
 }
 
-const byId = Object.fromEntries(GAMES.map((g) => [g.id, g]));
+// GameDistribution games only run on websites registered in a GameDistribution
+// publisher account; anywhere else they show a "not available here" page that
+// sends players to another site. So they stay hidden until GameDistribution
+// confirms this website is allowed (see checkGameDistribution below).
+let gdAllowed = false;
+let GAMES = ALL_GAMES.filter((g) => !g.gd);
+const byId = Object.fromEntries(ALL_GAMES.map((g) => [g.id, g]));
+const isVisible = (id) => !!byId[id] && (!byId[id].gd || gdAllowed);
 
 // ---------- DOM ----------
 const grid = document.querySelector("#game-grid");
@@ -91,8 +100,11 @@ const filtersEl = document.querySelector("#game-filters");
 const noResults = document.querySelector("#no-results");
 const gridTitle = document.querySelector("#grid-title");
 const gridCount = document.querySelector("#grid-count");
-document.querySelector("#library-count").textContent =
-  `${GAMES.length} games to play right here. Search or pick a category.`;
+function paintCount() {
+  document.querySelector("#library-count").textContent =
+    `${GAMES.length} games to play right here. Search or pick a category.`;
+}
+paintCount();
 
 let activeFilter = "all";
 
@@ -173,7 +185,7 @@ function renderGrid() {
 const RECENT_KEY = "ggmath.recent";
 function getRecent() {
   try {
-    return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]").filter((id) => byId[id]);
+    return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]").filter(isVisible);
   } catch {
     return [];
   }
@@ -200,8 +212,8 @@ let current = null;
 let lastFocus = null;
 
 function openGame(id) {
+  if (!isVisible(id)) return;
   const game = byId[id];
-  if (!game) return;
   current = game;
   lastFocus = document.activeElement;
   playerTitle.textContent = game.title;
@@ -248,4 +260,26 @@ renderGrid();
 
 // Open a game straight from a link like /games#snake
 const fromHash = decodeURIComponent(location.hash.slice(1));
-if (byId[fromHash]) openGame(fromHash);
+if (isVisible(fromHash)) openGame(fromHash);
+
+// Ask GameDistribution whether this website may run its games (the same check
+// their game loader makes). If yes, show those games too.
+async function checkGameDistribution() {
+  const probe = "5b0abd4c0faa4f5eb190a9a16d5a1b4c"; // Moto X3M
+  try {
+    const url = `https://game.api.gamedistribution.com/game/v4/get/${probe}/?domain=${encodeURIComponent(location.hostname)}&v=1.15.2&localTime=${new Date().getHours()}`;
+    const res = await fetch(url, { credentials: "omit" });
+    const game = (await res.json())?.result?.game;
+    const allowed = !!game && game.dmain !== false && !(game.bloc_gard && game.bloc_gard.enabled);
+    if (!allowed) return;
+    gdAllowed = true;
+    GAMES = ALL_GAMES.slice();
+    paintCount();
+    renderFilters();
+    renderGrid();
+    if (player.hidden && byId[fromHash]?.gd) openGame(fromHash);
+  } catch {
+    // Network error or blocked request: keep showing only the built-in games.
+  }
+}
+checkGameDistribution();

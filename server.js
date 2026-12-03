@@ -28,6 +28,8 @@ app.use(helmet({
       scriptSrc: ["'self'"],
       imgSrc: ["'self'", "data:", "https:"],
       frameSrc: ["'self'", "https:"],
+      // Lets the library ask GameDistribution whether this site may run its games.
+      connectSrc: ["'self'", "https://game.api.gamedistribution.com"],
       upgradeInsecureRequests: null
     }
   }
