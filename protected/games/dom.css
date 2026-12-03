@@ -1,0 +1,68 @@
+/* Extra styles for the board, puzzle and math games. */
+.dg-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.dg-title { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+.dg-status { color: rgba(235,240,255,.8); font-size: .95rem; min-height: 1.4em; text-align: center; margin-top: 12px; }
+.dg-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.18); }
+.dg-seg button { appearance: none; border: 0; background: none; color: rgba(255,255,255,.75); font: 650 .82rem var(--font); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.dg-seg button[aria-pressed="true"] { background: rgba(255,255,255,.2); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
+
+/* Equation Rush */
+.eq-q { font-size: clamp(2.4rem, 9vw, 4rem); font-weight: 800; text-align: center; letter-spacing: -0.03em; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
+.eq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(420px, 80vw); }
+.eq-opts .gg-tile { height: 76px; font-size: 1.7rem; }
+.eq-opts .gg-tile small { position: absolute; top: 6px; left: 10px; font-size: .7rem; opacity: .5; }
+.gg-tile { position: relative; }
+.gg-tile.good { background: linear-gradient(145deg, rgba(62,224,168,.7), rgba(62,224,168,.35)); }
+.gg-tile.bad { background: linear-gradient(145deg, rgba(255,107,138,.75), rgba(255,107,138,.35)); animation: shake .3s; }
+.eq-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; margin-bottom: 8px; }
+.eq-bar div { height: 100%; background: linear-gradient(90deg, #3ee0a8, #6aa1ff); transition: width .2s linear; }
+
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* Memory */
+.mem-grid { grid-template-columns: repeat(4, 1fr); width: min(440px, 86vw, 66vh); }
+.mem-card { aspect-ratio: 1; perspective: 600px; padding: 0; border: 0; background: none; cursor: pointer; }
+.mem-inner { position: relative; width: 100%; height: 100%; transition: transform .35s cubic-bezier(.3,1.4,.5,1); transform-style: preserve-3d; }
+.mem-card.open .mem-inner, .mem-card.done .mem-inner { transform: rotateY(180deg); }
+.mem-face { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid rgba(255,255,255,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 12px rgba(0,0,0,.2); }
+.mem-back { background: linear-gradient(145deg, rgba(106,161,255,.55), rgba(162,123,255,.45)); font-size: 1.4rem; color: rgba(255,255,255,.6); }
+.mem-front { background: linear-gradient(145deg, rgba(255,255,255,.28), rgba(255,255,255,.1)); transform: rotateY(180deg); font-size: clamp(1.8rem, 6vmin, 2.6rem); }
+.mem-card.done .mem-front { background: linear-gradient(145deg, rgba(62,224,168,.5), rgba(62,224,168,.2)); }
+
+/* Tile slide */
+.slide-grid { position: relative; width: min(400px, 84vw, 64vh); aspect-ratio: 1; }
+.slide-grid .gg-tile { position: absolute; width: calc(25% - 6px); height: calc(25% - 6px); font-size: clamp(1.2rem, 5vmin, 1.8rem); transition: left .12s ease, top .12s ease; }
+.slide-grid .gg-tile.home { background: linear-gradient(145deg, rgba(106,161,255,.55), rgba(162,123,255,.35)); }
+
+/* Gem sweeper */
+.sw-grid { grid-template-columns: repeat(9, 1fr); gap: 4px; width: min(440px, 88vw, 64vh); }
+.sw-cell { aspect-ratio: 1; border-radius: 8px; font-size: clamp(.8rem, 3.2vmin, 1.1rem); }
+.sw-cell.open { background: rgba(0,0,0,.25); box-shadow: inset 0 1px 3px rgba(0,0,0,.35); border-color: rgba(255,255,255,.08); cursor: default; }
+.sw-cell.boom { background: rgba(255,107,138,.7); }
+.sw-cell[data-n="1"] { color: #7db5ff; } .sw-cell[data-n="2"] { color: #5ee3a8; } .sw-cell[data-n="3"] { color: #ff8aa5; }
+.sw-cell[data-n="4"] { color: #c49bff; } .sw-cell[data-n="5"] { color: #ffb84f; } .sw-cell[data-n="6"] { color: #6ff0ff; }
+
+/* Four in a row */
+.c4-board { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: min(470px, 88vw, 72vh); padding: 10px; border-radius: 20px; background: linear-gradient(145deg, rgba(70,90,220,.55), rgba(40,40,140,.55)); border: 1px solid rgba(255,255,255,.3); box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
+.c4-cell { aspect-ratio: 1; border-radius: 50%; background: rgba(5,8,26,.65); box-shadow: inset 0 3px 6px rgba(0,0,0,.5); cursor: pointer; border: 0; padding: 0; transition: background .2s; }
+.c4-cell.p1 { background: radial-gradient(circle at 35% 30%, #ffe08a, #ffb020 60%, #b36b00); }
+.c4-cell.p2 { background: radial-gradient(circle at 35% 30%, #ff9bb8, #ff4f7b 60%, #a01a40); }
+.c4-cell.win { box-shadow: 0 0 0 3px #fff, 0 0 16px #fff; }
+.c4-cell.drop { animation: drop .35s cubic-bezier(.5,0,.6,1.3); }
+@keyframes drop { from { transform: translateY(-260%); } }
+
+/* Tic-tac-toe */
+.ttt-grid { grid-template-columns: repeat(3, 1fr); width: min(330px, 78vw, 58vh); }
+.ttt-grid .gg-tile { aspect-ratio: 1; font-size: clamp(2.4rem, 11vmin, 3.6rem); }
+.ttt-grid .gg-tile.x { color: #7db5ff; } .ttt-grid .gg-tile.o { color: #ff8aa5; }
+.ttt-grid .gg-tile.win { background: linear-gradient(145deg, rgba(62,224,168,.6), rgba(62,224,168,.25)); }
+
+/* Quick tap */
+.qt-pad { width: min(520px, 86vw); height: min(360px, 56vh); border-radius: 26px; display: grid; place-items: center; text-align: center; font-size: clamp(1.4rem, 5vw, 2.2rem); font-weight: 800; cursor: pointer; border: 1px solid rgba(255,255,255,.3); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); transition: background .08s; padding: 20px; }
+.qt-pad small { display: block; font-size: 1rem; font-weight: 600; opacity: .8; margin-top: 8px; }
+.qt-wait { background: linear-gradient(145deg, rgba(255,107,138,.65), rgba(200,40,90,.55)); }
+.qt-go { background: linear-gradient(145deg, rgba(62,224,168,.85), rgba(20,160,110,.7)); }
+.qt-idle { background: linear-gradient(145deg, rgba(106,161,255,.55), rgba(162,123,255,.45)); }
+.qt-dots { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+.qt-dots span { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.2); }
+.qt-dots span.done { background: #3ee0a8; }

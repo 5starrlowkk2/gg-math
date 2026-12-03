@@ -158,6 +158,7 @@
       every(fn, ms) { const t = setInterval(() => { if (api.state === "play") fn(); }, ms); api.timers.push(t); return t; },
       later(fn, ms) { const t = setTimeout(fn, ms); api.timers.push(t); return t; },
       over: (o) => endGame(o || {}),
+      restart: () => startGame(),
       best: () => store.get(bestKey, null)
     };
 
@@ -250,6 +251,7 @@
     document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
     pauseBtn.addEventListener("click", () => { pauseBtn.blur(); pause(); });
     pauseBtn.hidden = !!opts.noPause;
+    bestPill.hidden = !!opts.hideBest;
 
     function startGame() {
       hideOverlay();
@@ -263,6 +265,7 @@
       api.state = "play";
       last = performance.now();
       sfx.tap();
+      if (opts.onStart) opts.onStart(api);
     }
     function pause() {
       if (api.state !== "play") return;

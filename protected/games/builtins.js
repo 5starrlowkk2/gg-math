@@ -9,5 +9,12 @@ window.GG_BUILTIN = [
   { id: "meteorDodge", title: "Meteor Dodge", emoji: "☄️", cat: "action", desc: "Steer through a meteor shower and grab stars.", tags: "dodge survive space avoid", art: "linear-gradient(135deg,#ff8a3d,#5a1f2a)" },
   { id: "neonPong", title: "Neon Pong", emoji: "🏓", cat: "sports", desc: "Beat the computer in a glowing paddle duel.", tags: "pong paddle tennis table", art: "linear-gradient(135deg,#ff5fa2,#3a6bff)" },
   { id: "hoopShot", title: "Hoop Shot", emoji: "🏀", cat: "sports", desc: "Flick the ball into the hoop before time runs out.", tags: "basketball shooting throw", art: "linear-gradient(135deg,#ffb36b,#c2410c)" },
-  { id: "bopBots", title: "Bop the Bots", emoji: "🤖", cat: "arcade", desc: "Bop robots as they pop up, but avoid the bombs.", tags: "whack mole tap reaction", art: "linear-gradient(135deg,#8fb6ff,#5b3cc4)" }
+  { id: "bopBots", title: "Bop the Bots", emoji: "🤖", cat: "arcade", desc: "Bop robots as they pop up, but avoid the bombs.", tags: "whack mole tap reaction", art: "linear-gradient(135deg,#8fb6ff,#5b3cc4)" },
+  { id: "equationRush", title: "Equation Rush", emoji: "➗", cat: "math", desc: "Solve as many math problems as you can in 60 seconds.", tags: "math arithmetic times tables quiz speed", art: "linear-gradient(135deg,#3ee0a8,#2563eb)" },
+  { id: "quickTap", title: "Quick Tap", emoji: "⚡", cat: "math", desc: "How fast are your reflexes? Tap the moment it turns green.", tags: "reaction time reflex brain speed", art: "linear-gradient(135deg,#22c55e,#0f766e)" },
+  { id: "memoryMatch", title: "Memory Match", emoji: "🃏", cat: "puzzle", desc: "Flip cards and find all the matching pairs.", tags: "memory cards pairs concentration brain", art: "linear-gradient(135deg,#a27bff,#ff7ac6)" },
+  { id: "tileSlide", title: "Tile Slide", emoji: "🔢", cat: "puzzle", desc: "Slide the numbered tiles back into order.", tags: "sliding puzzle 15 numbers logic", art: "linear-gradient(135deg,#6aa1ff,#1e3a8a)" },
+  { id: "gemSweeper", title: "Gem Sweeper", emoji: "💎", cat: "puzzle", desc: "Uncover safe crystals using number clues. Avoid the mines!", tags: "mines logic deduction numbers", art: "linear-gradient(135deg,#38bdf8,#7c3aed)" },
+  { id: "fourInRow", title: "Four in a Row", emoji: "🔴", cat: "board", desc: "Drop discs and connect four. Play the computer or a friend.", tags: "connect four 2 player strategy board", art: "linear-gradient(135deg,#ffb020,#ff4f7b)" },
+  { id: "ticTacToe", title: "Tic-Tac-Toe", emoji: "❌", cat: "board", desc: "Classic X and O. Can you beat the unbeatable mode?", tags: "noughts crosses xo 2 player board", art: "linear-gradient(135deg,#7db5ff,#ff8aa5)" }
 ];
