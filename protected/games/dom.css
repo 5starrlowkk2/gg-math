@@ -66,3 +66,30 @@
 .qt-dots { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
 .qt-dots span { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.2); }
 .qt-dots span.done { background: #3ee0a8; }
+
+/* Checkers */
+.ck-board { display: grid; grid-template-columns: repeat(8, 1fr); width: min(460px, 88vw, 66vh); border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.3); box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
+.ck-cell { aspect-ratio: 1; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; position: relative; }
+.ck-cell.light { background: rgba(255,255,255,.16); cursor: default; }
+.ck-cell.dark { background: rgba(10,14,40,.55); }
+.ck-cell.sel { box-shadow: inset 0 0 0 3px #ffd34f; }
+.ck-cell.target::after { content: ""; width: 30%; height: 30%; border-radius: 50%; background: rgba(62,224,168,.75); box-shadow: 0 0 12px rgba(62,224,168,.8); }
+.ck-disc { width: 78%; height: 78%; border-radius: 50%; display: grid; place-items: center; font-size: clamp(.9rem, 3.4vmin, 1.4rem); color: #ffd34f; box-shadow: inset 0 -4px 0 rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.45), 0 4px 10px rgba(0,0,0,.4); transition: transform .15s; }
+.ck-disc.p1 { background: radial-gradient(circle at 35% 30%, #ff9bb0, #e11d48 60%, #881337); }
+.ck-disc.p2 { background: radial-gradient(circle at 35% 30%, #6b7280, #1f2937 60%, #030712); }
+.ck-disc.can { outline: 2px solid rgba(255,255,255,.35); outline-offset: 2px; }
+
+/* Solitaire */
+.sol { --cw: min(60px, 11.4vw); width: calc(var(--cw) * 7 + 48px); user-select: none; }
+.sol-top, .sol-tab { display: grid; grid-template-columns: repeat(7, var(--cw)); gap: 8px; }
+.sol-top { margin-bottom: 14px; }
+.sol-slot { position: relative; }
+.sol-col { position: relative; min-height: calc(var(--cw) * 1.4 + 260px); }
+.sol-col .sol-card { position: absolute; left: 0; }
+.sol-card { width: var(--cw); height: calc(var(--cw) * 1.4); border-radius: 8px; background: linear-gradient(160deg, #ffffff, #e9edf7); color: #111827; border: 1px solid rgba(0,0,0,.15); box-shadow: 0 2px 6px rgba(0,0,0,.3); position: relative; cursor: pointer; font-weight: 800; }
+.sol-card.red { color: #dc2626; }
+.sol-card .c-tl { position: absolute; top: 3px; left: 5px; font-size: calc(var(--cw) * .24); line-height: 1; }
+.sol-card .c-mid { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--cw) * .5); padding-top: 10%; }
+.sol-card.back { background: repeating-linear-gradient(45deg, #4f46e5 0 6px, #6366f1 6px 12px); border: 2px solid rgba(255,255,255,.85); }
+.sol-card.empty { background: rgba(255,255,255,.07); border: 1.5px dashed rgba(255,255,255,.3); box-shadow: none; color: rgba(255,255,255,.4); display: grid; place-items: center; font-size: calc(var(--cw) * .4); cursor: default; }
+.sol-slot:first-child .sol-card.empty { cursor: pointer; }

@@ -21,5 +21,10 @@ window.GG_BUILTIN = [
   { id: "cornerDrift", title: "Corner Drift", emoji: "🚗", cat: "racing", desc: "One-tap drifting along a zig-zag road.", tags: "drift car one button boss", art: "linear-gradient(135deg,#ff5fa2,#1f2440)" },
   { id: "clawMiner", title: "Claw Miner", emoji: "⛏️", cat: "arcade", desc: "Swing the claw and grab gold before time runs out.", tags: "gold miner claw grab", art: "linear-gradient(135deg,#facc15,#6b3f1d)" },
   { id: "helixSmash", title: "Helix Smash", emoji: "🟠", cat: "arcade", desc: "Hold to smash down through the rings. Avoid the dark parts!", tags: "stack ball helix tower smash", art: "linear-gradient(135deg,#fb923c,#7c3aed)" },
+  { id: "hillRider", title: "Hill Rider", emoji: "🚙", cat: "racing", desc: "Drive over endless hills, balance in the air and don't run out of fuel.", tags: "hill climb car driving physics fuel", art: "linear-gradient(135deg,#38bdf8,#15803d)" },
+  { id: "blockFit", title: "Block Fit", emoji: "🧩", cat: "puzzle", desc: "Drag blocks onto the board and clear rows and columns.", tags: "block blast puzzle grid tetris", art: "linear-gradient(135deg,#a27bff,#3ee0a8)" },
+  { id: "bubblePop", title: "Bubble Pop", emoji: "🫧", cat: "puzzle", desc: "Aim, shoot and match three bubbles of a colour.", tags: "bubble shooter match pop", art: "linear-gradient(135deg,#6aa1ff,#ff5fa2)" },
+  { id: "checkers", title: "Checkers", emoji: "⚫", cat: "board", desc: "Classic checkers against the computer or a friend.", tags: "checkers draughts board 2 player strategy", art: "linear-gradient(135deg,#e11d48,#111827)" },
+  { id: "solitaire", title: "Solitaire", emoji: "🂡", cat: "board", desc: "Klondike solitaire. Build every suit from Ace to King.", tags: "solitaire klondike cards patience", art: "linear-gradient(135deg,#16a34a,#064e3b)" },
   { id: "ticTacToe", title: "Tic-Tac-Toe", emoji: "❌", cat: "board", desc: "Classic X and O. Can you beat the unbeatable mode?", tags: "noughts crosses xo 2 player board", art: "linear-gradient(135deg,#7db5ff,#ff8aa5)" }
 ];
