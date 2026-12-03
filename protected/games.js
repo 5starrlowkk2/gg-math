@@ -15,7 +15,7 @@ const CATEGORIES = [
   { id: "racing", label: "Racing" },
   { id: "sports", label: "Sports" },
   { id: "math", label: "Math & Brain" },
-  { id: "board", label: "Board & 2 Player" }
+  { id: "board", label: "Board & Cards" }
 ];
 
 // Built-in games run from /app/play.html. Embedded games load from their publisher.
@@ -26,7 +26,30 @@ const GAMES = [
   { id: "slope", title: "Slope", emoji: "🔵", cat: "arcade", desc: "Roll down an endless neon track.", tags: "ball runner 3d", art: "linear-gradient(135deg,#1fd1a5,#0b6e4f)", url: () => "https://gamezipper.com/slope/?utm_source=embed" },
   { id: "basketball", title: "Basketball Stars", emoji: "🏀", cat: "sports", desc: "Compete in fast basketball matches.", tags: "basketball hoops 2 player", art: "linear-gradient(135deg,#ff8a3d,#b8410f)", url: () => gameDistributionUrl("69d78d071f704fa183d75b4114ae40ec") },
   { id: "vex", title: "Vex X3M", emoji: "🚵", cat: "racing", desc: "Ride a stunt bike through trap-filled courses.", tags: "vex bike stunt stickman", art: "linear-gradient(135deg,#8e7dff,#3c2f9e)", url: () => gameDistributionUrl("0a3c55fe33ba415f9b761b5831e75b27") },
-  { id: "snowRider", title: "Snow Rider 3D", emoji: "❄️", cat: "racing", desc: "Sled down snowy slopes and dodge obstacles.", tags: "sled snow winter 3d", art: "linear-gradient(135deg,#8fd3ff,#3a7bd5)", url: () => gameDistributionUrl("3b79a8537ebc414fb4f9672a9b8c68c8") }
+  { id: "snowRider", title: "Snow Rider 3D", emoji: "❄️", cat: "racing", desc: "Sled down snowy slopes and dodge obstacles.", tags: "sled snow winter 3d", art: "linear-gradient(135deg,#8fd3ff,#3a7bd5)", url: () => gameDistributionUrl("3b79a8537ebc414fb4f9672a9b8c68c8") },
+
+  // Added 2026-12-03 from the GameDistribution catalog (games licensed for embedding)
+  { id: "motoPool", title: "Moto X3M Pool Party", emoji: "🏖️", cat: "racing", desc: "Stunt bike courses through water parks and pools.", tags: "moto x3m bike stunt summer", art: "linear-gradient(135deg,#38bdf8,#f472b6)", url: () => gameDistributionUrl("f804d079d19f44d3b951ead4588e974a") },
+  { id: "motoSpooky", title: "Moto X3M Spooky Land", emoji: "🎃", cat: "racing", desc: "Halloween-themed motorcycle stunt levels.", tags: "moto x3m bike stunt halloween", art: "linear-gradient(135deg,#f97316,#4c1d95)", url: () => gameDistributionUrl("b8a342904608470a9f3382337aca3558") },
+  { id: "driftBoss", title: "Drift Boss", emoji: "🚙", cat: "racing", desc: "Tap to drift around corners without falling off.", tags: "drift car one button", art: "linear-gradient(135deg,#facc15,#ea580c)", url: () => gameDistributionUrl("0a8b51e5eaee42e7b4db83ca00afc92e") },
+  { id: "parkingFury3d", title: "Parking Fury 3D", emoji: "🅿️", cat: "racing", desc: "Park cars in tight spots without crashing.", tags: "parking car driving 3d", art: "linear-gradient(135deg,#64748b,#1e293b)", url: () => gameDistributionUrl("5287e4c6339b4c98882a3201bf265fe4") },
+  { id: "trafficJam3d", title: "Traffic Jam 3D", emoji: "🚦", cat: "racing", desc: "Race through busy highways at top speed.", tags: "traffic car highway racing 3d", art: "linear-gradient(135deg,#ef4444,#7f1d1d)", url: () => gameDistributionUrl("337302b23b5943d8bcfc501d81d50cdb") },
+  { id: "carRush", title: "Car Rush", emoji: "🚗", cat: "racing", desc: "Collect coins and dodge cars on the road.", tags: "car coins arcade racing", art: "linear-gradient(135deg,#22d3ee,#1d4ed8)", url: () => gameDistributionUrl("8d415ce5fb3e4456be9ef2d1f95a2167") },
+  { id: "basketRandom", title: "Basket Random", emoji: "🏀", cat: "sports", desc: "Wacky physics basketball for 1 or 2 players.", tags: "basketball random 2 player physics", art: "linear-gradient(135deg,#fb923c,#9a3412)", url: () => gameDistributionUrl("bf1268dccb5d43e7970bb3edaa54afc8") },
+  { id: "soccerRandom", title: "Soccer Random", emoji: "⚽", cat: "sports", desc: "Floppy-physics soccer for 1 or 2 players.", tags: "soccer football random 2 player", art: "linear-gradient(135deg,#4ade80,#166534)", url: () => gameDistributionUrl("308d826f20034d7b972f25258c8d0a44") },
+  { id: "volleyRandom", title: "Volley Random", emoji: "🏐", cat: "sports", desc: "Silly volleyball matches for 1 or 2 players.", tags: "volleyball random 2 player beach", art: "linear-gradient(135deg,#fde047,#0ea5e9)", url: () => gameDistributionUrl("b6f03bdc505e4d78a17379a5a83e206b") },
+  { id: "boxingRandom", title: "Boxing Random", emoji: "🥊", cat: "sports", desc: "Knock out your opponent with ragdoll punches.", tags: "boxing random 2 player fight", art: "linear-gradient(135deg,#f43f5e,#881337)", url: () => gameDistributionUrl("e8c02771085e4c8b9de3deda5e087e0e") },
+  { id: "penaltyShooters2", title: "Penalty Shooters 2", emoji: "🥅", cat: "sports", desc: "Take and save penalty kicks to win the cup.", tags: "soccer football penalty goal", art: "linear-gradient(135deg,#22c55e,#14532d)", url: () => gameDistributionUrl("571b9df027e449f78e3869ba19658754") },
+  { id: "pool8Ball", title: "Pool 8 Ball Mania", emoji: "🎱", cat: "sports", desc: "Line up your shots and sink the 8 ball.", tags: "pool billiards 8 ball snooker", art: "linear-gradient(135deg,#16a34a,#052e16)", url: () => gameDistributionUrl("565db37e57674c1d9fba3d727671568e") },
+  { id: "rooftopSnipers", title: "Rooftop Snipers", emoji: "🎯", cat: "action", desc: "Knock your rival off the roof in a 2-button duel.", tags: "sniper shooter 2 player duel", art: "linear-gradient(135deg,#a855f7,#1e1b4b)", url: () => gameDistributionUrl("c3a70ae98547407a92ebedca8b79fdfa") },
+  { id: "fireboyWatergirl", title: "Fireboy and Watergirl", emoji: "🔥", cat: "action", desc: "Guide both heroes through the Forest Temple together.", tags: "fireboy watergirl forest temple 2 player puzzle platformer", art: "linear-gradient(135deg,#ef4444,#3b82f6)", url: () => gameDistributionUrl("a55c9cc9c21e4fc683c8c6857f3d0c75") },
+  { id: "bobTheRobber", title: "Bob The Robber", emoji: "🕵️", cat: "action", desc: "Sneak past guards and cameras to pull off the heist.", tags: "stealth sneak robber adventure", art: "linear-gradient(135deg,#334155,#0f172a)", url: () => gameDistributionUrl("18d28481ea514f3c838f9a5a355fb0f7") },
+  { id: "stackBall", title: "Stack Ball", emoji: "🟠", cat: "arcade", desc: "Smash down through the spinning tower, avoid black tiles.", tags: "stack ball helix tower smash", art: "linear-gradient(135deg,#f97316,#be123c)", url: () => gameDistributionUrl("5e3ad8d8da854ba5985ac78212520238") },
+  { id: "tinyFishing", title: "Tiny Fishing", emoji: "🎣", cat: "arcade", desc: "Cast deep, reel in fish and upgrade your gear.", tags: "fishing idle upgrade", art: "linear-gradient(135deg,#38bdf8,#0c4a6e)", url: () => gameDistributionUrl("5ee4b0222a474e44880b6c6d9f96754d") },
+  { id: "goldMiner", title: "Gold Miner", emoji: "⛏️", cat: "arcade", desc: "Swing the claw to grab gold before time runs out.", tags: "gold miner claw classic", art: "linear-gradient(135deg,#fbbf24,#78350f)", url: () => gameDistributionUrl("c50d8a3e26c54b66b67f5059eae2d13d") },
+  { id: "rodha", title: "Rodha", emoji: "🌀", cat: "arcade", desc: "Fast reflex game: dodge obstacles on a spinning ring.", tags: "agility reflex circle", art: "linear-gradient(135deg,#ec4899,#4338ca)", url: () => gameDistributionUrl("ec147555caf047899e02c433fc467f55") },
+  { id: "bubbleShooterHd", title: "Bubble Shooter HD", emoji: "🫧", cat: "puzzle", desc: "Match three bubbles of the same color to pop them.", tags: "bubble shooter match pop", art: "linear-gradient(135deg,#60a5fa,#c084fc)", url: () => gameDistributionUrl("79a7db22af5f420eb9d56e28fffca87b") },
+  { id: "solitaireClassic", title: "Solitaire Classic", emoji: "🂡", cat: "board", desc: "The classic card game. Build the stacks from ace to king.", tags: "solitaire klondike cards patience", art: "linear-gradient(135deg,#15803d,#064e3b)", url: () => gameDistributionUrl("7a53ab6e32c04202bd0a384c50bd1fe7") }
 ];
 
 // Built-in games (registered by window.GG_BUILTIN in builtins.js, loaded below).
