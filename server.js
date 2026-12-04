@@ -12,6 +12,11 @@ const PORT = process.env.PORT || 3000;
 const PASSWORD = process.env.PORTAL_PASSWORD;
 const SESSION_SECRET = process.env.SESSION_SECRET;
 
+// On the live site (Render sets RENDER=true), gg math can be embedded on Google Sites.
+// Embedded pages need a login cookie marked SameSite=None + Secure + Partitioned, or
+// browsers drop it inside the embed. Locally (plain http) the normal cookie is used.
+const LIVE = process.env.RENDER === "true" || process.env.NODE_ENV === "production";
+
 if (!PASSWORD || !SESSION_SECRET) {
   console.error("Missing PORTAL_PASSWORD or SESSION_SECRET. Copy .env.example to .env and fill them in.");
   process.exit(1);
@@ -19,6 +24,9 @@ if (!PASSWORD || !SESSION_SECRET) {
 
 app.disable("x-powered-by");
 app.use(helmet({
+  // Framing is controlled by frame-ancestors below (Google Sites only), so the older
+  // X-Frame-Options header, which can't allow other sites, is turned off.
+  frameguard: false,
   // The game pages can embed third-party games in iframes. Individual game
   // providers may still block embedding through their own security headers.
   contentSecurityPolicy: {
@@ -30,6 +38,9 @@ app.use(helmet({
       frameSrc: ["'self'", "https:"],
       // Lets the library ask GameDistribution whether this site may run its games.
       connectSrc: ["'self'", "https://game.api.gamedistribution.com"],
+      // Only gg math itself and Google Sites may show gg math inside a frame. Google wraps
+      // embeds in frames on www.gstatic.com and *.googleusercontent.com, so all are needed.
+      frameAncestors: ["'self'", "https://sites.google.com", "https://www.gstatic.com", "https://*.googleusercontent.com"],
       upgradeInsecureRequests: null
     }
   }
@@ -42,8 +53,9 @@ app.use(session({
   saveUninitialized: false,
   cookie: {
     httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    sameSite: LIVE ? "none" : "lax",
+    secure: LIVE,
+    partitioned: LIVE,
     maxAge: 1000 * 60 * 60 * 8
   }
 }));
